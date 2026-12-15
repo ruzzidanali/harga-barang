@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HargaBarang.Worker/HargaBarang.Worker.csproj" />
+  <Project Path="HargaBarang.Worker.Tests/HargaBarang.Worker.Tests.csproj" />
+</Solution>

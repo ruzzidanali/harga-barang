@@ -1,0 +1,10 @@
+.superpowers/
+node_modules/
+.next/
+bin/
+obj/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel

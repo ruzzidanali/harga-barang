@@ -1,0 +1,35 @@
+name: Import PriceCatcher
+
+on:
+  schedule:
+    - cron: "0 2 * * *"    # 10:00 Malaysia time
+    - cron: "0 10 * * *"   # 18:00 Malaysia time
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Pretend today is this date (yyyy-MM-dd). Leave empty for today."
+        required: false
+        default: ""
+
+concurrency:
+  group: import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Run import
+        run: dotnet run --project worker/HargaBarang.Worker -c Release
+        env:
+          HB_DB: ${{ secrets.HB_DB }}
+          HB_REVALIDATE_URL: ${{ secrets.HB_REVALIDATE_URL }}
+          HB_REVALIDATE_TOKEN: ${{ secrets.HB_REVALIDATE_TOKEN }}
+          HB_TODAY: ${{ github.event.inputs.today }}
