@@ -8,9 +8,9 @@ declare
   t record;
 begin
   foreach rel in array array[
-    'items','premises','latest_prices','national_daily','state_weekly','district_monthly',
+    'items','premises','latest_prices','national_daily','state_weekly',
     'item_synonyms','import_runs','data_status',
-    'stg_items','stg_premises','stg_latest','stg_national','stg_state_weekly','stg_district_monthly'
+    'stg_items','stg_premises','stg_latest','stg_national','stg_state_weekly'
   ] loop
     if to_regclass('harga_barang.' || rel) is null then
       missing := missing || rel;

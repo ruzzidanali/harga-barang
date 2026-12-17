@@ -43,7 +43,6 @@ public class AggregatorTests
         Assert.Empty(r.Latest);
         Assert.Empty(r.National);
         Assert.Empty(r.StateWeekly);
-        Assert.Empty(r.DistrictMonthly);
     }
 
     [Fact]
@@ -79,10 +78,6 @@ public class AggregatorTests
         Assert.Equal(D("2026-12-07"), week.WeekStart);
         Assert.Equal(5.00m, week.Avg);
         Assert.Equal(2, week.N);
-
-        var month = Assert.Single(r.DistrictMonthly);
-        Assert.Equal(D("2026-12-01"), month.Month);
-        Assert.Equal(2, month.N);
     }
 
     [Fact]
@@ -99,7 +94,6 @@ public class AggregatorTests
         var national = Assert.Single(r.National);
         Assert.Equal(2, national.N);
         Assert.Equal(1, Assert.Single(r.StateWeekly).N);
-        Assert.Equal(1, Assert.Single(r.DistrictMonthly).N);
         Assert.Contains(r.Latest, l => l.PremiseCode == 999);
     }
 

@@ -16,11 +16,7 @@ public sealed record NationalDaily(
 public sealed record StateWeekly(
     int ItemCode, string State, DateOnly WeekStart, decimal Avg, decimal Min, decimal Max, int N);
 
-public sealed record DistrictMonthly(
-    int ItemCode, string State, string District, DateOnly Month, decimal Avg, decimal Min, decimal Max, int N);
-
 public sealed record AggregateResult(
     IReadOnlyList<LatestPrice> Latest,
     IReadOnlyList<NationalDaily> National,
-    IReadOnlyList<StateWeekly> StateWeekly,
-    IReadOnlyList<DistrictMonthly> DistrictMonthly);
+    IReadOnlyList<StateWeekly> StateWeekly);

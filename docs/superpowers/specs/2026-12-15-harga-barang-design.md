@@ -69,7 +69,7 @@ The user picked **A**.
 - `latest_prices` — PK (`item_code`, `premise_code`), `price`, `price_date`. Only replaced by a newer date. Rows older than 90 days are deleted. [~200k rows, ~25 MB]
 - `national_daily` — PK (`item_code`, `date`), `avg`, `min`, `max`, `median`, `n` [~700 × 365/yr]
 - `state_weekly` — PK (`item_code`, `state`, `week_start`), `avg`, `min`, `max`, `n` [~600k rows/yr]
-- `district_monthly` — PK (`item_code`, `state`, `district`, `month`), `avg`, `min`, `max`, `n` [~250k rows/yr]
+- ~~`district_monthly`~~ — dropped 2026-12-17 (migration 0005): no page used it and it took 62 of ~121 MB after the first import.
 - `import_runs` — `id`, `started_at`, `finished_at`, `status`, `months_read`, `last_data_date`, `rows_read`, `message`
 - History is kept for **24 months**; the worker prunes older aggregate rows.
 

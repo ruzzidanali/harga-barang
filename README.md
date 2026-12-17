@@ -23,7 +23,7 @@ worker/  .NET 10 console app ── reads, aggregates ──► COPY into stagin
 web/     Next.js 16 on Vercel (Tokyo, next to the database) ◄── POST /api/revalidate after each import
 ```
 
-- Raw rows are never stored (about 2 million a month). The database keeps the **latest price per item per shop** (90 days) plus **national daily**, **state weekly** and **district monthly** averages (24 months). Target size: under 100 MB.
+- Raw rows are never stored (about 2 million a month). The database keeps the **latest price per item per shop** (90 days) plus **national daily** and **state weekly** averages (24 months). After the first 12-month import the schema is about 60 MB (target: under 100 MB).
 - The website can only *read*: the `anon` key may run the read functions and select from the tables, nothing else. Only the worker writes, through its own connection string.
 
 | Folder | What |

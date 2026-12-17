@@ -2,7 +2,7 @@ namespace HargaBarang.Worker.Aggregation;
 
 /// <summary>
 /// Turns raw PriceCatcher rows into what the database keeps: the newest price per item per shop,
-/// plus national daily, state weekly and district monthly statistics.
+/// plus national daily and state weekly statistics.
 /// </summary>
 public static class Aggregator
 {
@@ -30,8 +30,7 @@ public static class Aggregator
         // so a week or month is never stored half-counted.
         var days = fresh.Select(r => r.Date).ToHashSet();
         var weeks = fresh.Select(r => WeekStart(r.Date)).ToHashSet();
-        var months = fresh.Select(r => MonthStart(r.Date)).ToHashSet();
-
+        
         var national = valid
             .Where(r => days.Contains(r.Date))
             .GroupBy(r => (r.ItemCode, r.Date))
@@ -58,18 +57,7 @@ public static class Aggregator
             })
             .ToList();
 
-        var districtMonthly = located
-            .Where(x => !string.IsNullOrWhiteSpace(x.Premise!.District))
-            .Where(x => months.Contains(MonthStart(x.Row.Date)))
-            .GroupBy(x => (x.Row.ItemCode, State: x.Premise!.State!, District: x.Premise!.District!, Month: MonthStart(x.Row.Date)))
-            .Select(g =>
-            {
-                var s = Stats(g.Select(x => x.Row.Price));
-                return new DistrictMonthly(g.Key.ItemCode, g.Key.State, g.Key.District, g.Key.Month, s.Avg, s.Min, s.Max, s.N);
-            })
-            .ToList();
-
-        return new AggregateResult(latest, national, stateWeekly, districtMonthly);
+        return new AggregateResult(latest, national, stateWeekly);
     }
 
     /// <summary>The Monday on or before <paramref name="date"/>.</summary>

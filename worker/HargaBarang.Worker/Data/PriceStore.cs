@@ -45,7 +45,7 @@ public sealed class PriceStore(NpgsqlDataSource ds)
 
         // Staging may hold leftovers from a crashed run.
         await Exec(conn, "truncate harga_barang.stg_items, harga_barang.stg_premises, harga_barang.stg_latest, " +
-                         "harga_barang.stg_national, harga_barang.stg_state_weekly, harga_barang.stg_district_monthly", ct);
+                         "harga_barang.stg_national, harga_barang.stg_state_weekly", ct);
 
         await Copy(conn, "harga_barang.stg_items (item_code, name, unit, item_group, item_category)", items, async (w, x) =>
         {
@@ -90,18 +90,6 @@ public sealed class PriceStore(NpgsqlDataSource ds)
             await w.WriteAsync(x.ItemCode, NpgsqlDbType.Integer, ct);
             await w.WriteAsync(x.State, NpgsqlDbType.Text, ct);
             await w.WriteAsync(x.WeekStart, NpgsqlDbType.Date, ct);
-            await w.WriteAsync(x.Avg, NpgsqlDbType.Numeric, ct);
-            await w.WriteAsync(x.Min, NpgsqlDbType.Numeric, ct);
-            await w.WriteAsync(x.Max, NpgsqlDbType.Numeric, ct);
-            await w.WriteAsync(x.N, NpgsqlDbType.Integer, ct);
-        }, ct);
-
-        await Copy(conn, "harga_barang.stg_district_monthly (item_code, state, district, month, avg, min, max, n)", r.DistrictMonthly, async (w, x) =>
-        {
-            await w.WriteAsync(x.ItemCode, NpgsqlDbType.Integer, ct);
-            await w.WriteAsync(x.State, NpgsqlDbType.Text, ct);
-            await w.WriteAsync(x.District, NpgsqlDbType.Text, ct);
-            await w.WriteAsync(x.Month, NpgsqlDbType.Date, ct);
             await w.WriteAsync(x.Avg, NpgsqlDbType.Numeric, ct);
             await w.WriteAsync(x.Min, NpgsqlDbType.Numeric, ct);
             await w.WriteAsync(x.Max, NpgsqlDbType.Numeric, ct);

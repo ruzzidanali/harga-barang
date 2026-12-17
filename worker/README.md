@@ -6,7 +6,7 @@ A .NET 10 console app that imports [PriceCatcher](https://open.dosm.gov.my/data-
 
 1. Downloads the item and premise lookups.
 2. Works out which month files to read: the 12 months up to today on the first run; afterwards, the current month (plus last month during the first 7 days, and any gap since the last import).
-3. Reads the files, keeps the newest price per item per shop, and recomputes the national daily, state weekly and district monthly figures for every day, week or month that got new data.
+3. Reads the files, keeps the newest price per item per shop, and recomputes the national daily and state weekly figures for every day or week that got new data.
 4. Copies everything into staging tables and calls `harga_barang.apply_import(today)`, all in one transaction.
 5. Logs the run in `harga_barang.import_runs` and asks the website to refresh its cached pages.
 
