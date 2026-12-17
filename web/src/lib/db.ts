@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 import type { Area } from "./area";
 
 export type Item = { item_code: number; name: string; unit: string | null; item_group: string | null; item_category: string | null };
+export type AreaItem = Item & { shop_count: number; min_price: number | null; latest_date: string | null; ord: number };
 export type Category = { item_group: string; item_count: number };
 export type AreaPriceRow = {
   item_code: number;
@@ -40,6 +41,9 @@ const shared = <A extends unknown[], R>(fn: (...a: A) => Promise<R>, key: string
 
 export const searchItems = (q: string, category?: string | null) =>
   rpc<Item>("search_items", { q, category: category ?? null, lim: 60 });
+
+export const searchItemsInArea = (q: string, category: string | null | undefined, area: Area) =>
+  rpc<AreaItem>("search_items_in_area", { q, category: category ?? null, p_state: area.state, p_district: area.district, lim: 80 });
 
 export const listCategories = shared(() => rpc<Category>("list_categories"), "categories");
 

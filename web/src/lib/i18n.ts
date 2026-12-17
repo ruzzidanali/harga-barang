@@ -76,6 +76,12 @@ const bm = {
   notFound: "Halaman tidak dijumpai",
   recorded: "Direkod",
   skipToContent: "Langkau ke kandungan",
+  soldIn: "Ada di {district}",
+  notSoldIn: "Tiada rekod di {district}",
+  notSoldHint: "Barang ini tiada harga di kedai {district} dalam 90 hari lalu. Anda masih boleh lihat trend harga nasional.",
+  noneSoldIn: "Tiada barang ini direkod di {district}.",
+  fromPrice: "dari",
+  shopsN: "{n} kedai",
 } as const;
 
 export type Key = keyof typeof bm;
@@ -156,6 +162,12 @@ const en: Record<Key, string> = {
   notFound: "Page not found",
   recorded: "Recorded",
   skipToContent: "Skip to content",
+  soldIn: "Sold in {district}",
+  notSoldIn: "No record in {district}",
+  notSoldHint: "No shop in {district} has a price for these in the last 90 days. You can still see the national price trend.",
+  noneSoldIn: "None of these are recorded in {district}.",
+  fromPrice: "from",
+  shopsN: "{n} shops",
 };
 
 export const dict: Record<Lang, Record<string, string>> = { bm, en };
