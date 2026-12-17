@@ -6,7 +6,8 @@ export function titleCase(s: string | null | undefined): string {
   return s
     .toLowerCase()
     .split(/(\s+)/)
-    .map((w) => (/^\d/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    // capitalise the first letter, also after an opening bracket or quote; "5kg" stays as is
+    .map((w) => (/^\d/.test(w) ? w : w.replace(/^([^a-z0-9]*)([a-z])/, (_, lead: string, c: string) => lead + c.toUpperCase())))
     .join("");
 }
 
